@@ -1,0 +1,50 @@
+name: Bug report
+description: Something in TaBuLaTeX does not work as expected.
+labels: ["type:bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a Project with ...
+        2. In Visual Mode, ...
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Where did it happen?
+      options: [Visual Mode, Source Mode, Compile / PDF Drawer, References, Figures, Tabs / Project, Contextual Prompts, Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [Windows 11, Windows 10, macOS (Apple Silicon), macOS (Intel)]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: TaBuLaTeX version
+  - type: textarea
+    id: tex
+    attributes:
+      label: Minimal LaTeX that shows the problem (if relevant)
+      render: latex
+  - type: checkboxes
+    id: data
+    attributes:
+      label: Data safety
+      options:
+        - label: TaBuLaTeX changed or lost text I did not edit (we treat this as critical)

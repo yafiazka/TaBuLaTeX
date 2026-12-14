@@ -1,0 +1,24 @@
+TaBuLaTeX
+Copyright (c) 2026 TaBuLaTeX contributors
+
+Licensed under either of Apache License, Version 2.0 or MIT license, at your option.
+
+--------------------------------------------------------------------------------
+THIRD-PARTY NOTICES AND ATTRIBUTIONS
+--------------------------------------------------------------------------------
+
+1. Design System (DESIGN.md — "Notebook Tabs")
+   Attributed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+2. Bundled Fonts (SIL Open Font License 1.1)
+   - Bodoni Moda (@fontsource/bodoni-moda) — SIL OFL 1.1
+   - DM Sans (@fontsource/dm-sans) — SIL OFL 1.1
+   - JetBrains Mono (@fontsource/jetbrains-mono) — SIL OFL 1.1
+
+3. Core Engines & Libraries
+   - Tectonic (tectonic) — MIT License
+   - Tauri 2 (tauri, @tauri-apps/*) — Apache-2.0 OR MIT
+   - Svelte 5 (svelte) — MIT License
+   - pdf.js (pdfjs-dist) — Apache-2.0 License
+   - KaTeX (katex) — MIT License
+   - Lucide Icons (lucide-svelte) — ISC License

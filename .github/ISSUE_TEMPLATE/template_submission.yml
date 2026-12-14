@@ -1,0 +1,36 @@
+name: Template submission
+description: Propose a thesis or proposal Template for your university.
+labels: ["area:templates"]
+body:
+  - type: input
+    id: university
+    attributes:
+      label: University and faculty / study programme
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Document type
+      multiple: true
+      options: [Proposal, Skripsi (undergraduate thesis), Tesis (master's thesis), Disertasi, Other]
+    validations:
+      required: true
+  - type: input
+    id: guide
+    attributes:
+      label: Link to the official format guide
+  - type: textarea
+    id: files
+    attributes:
+      label: Template files
+      description: Attach or link the .cls/.tex files.
+    validations:
+      required: true
+  - type: checkboxes
+    id: license
+    attributes:
+      label: License
+      options:
+        - label: These files may be redistributed under MIT or Apache-2.0, or I have stated their license above.
+          required: true

@@ -1,0 +1,73 @@
+# Rust
+/target/
+**/target/
+
+# Node
+node_modules/
+dist/
+.svelte-kit/
+*.log
+
+# Tauri
+app/src-tauri/gen/
+app/src-tauri/target/
+
+# LaTeX build output
+*.aux
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.out
+*.toc
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local Claude settings
+.claude/settings.local.json
+
+# Secrets and credentials (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.cer
+*.crt
+*.keystore
+*.mobileprovision
+*.provisionprofile
+*.secret
+secrets/
+credentials*.json
+service-account*.json
+.npmrc
+.cargo/credentials*
+# Tauri updater signing keys
+*.tauri.key
+tauri-signing*.key
+
+# Local-only AI / editor state
+.claude/
+.claude/settings.local.json
+.claude/*.local.*
+.claude/scratch/
+CLAUDE.local.md
+
+# Personal / test documents (keep real theses out of the repo)
+/sandbox/
+/my-projects/
+*.local.tex
+
+# Build artifacts and installers
+*.dmg
+*.msi
+*.exe
+*.app/
+coverage/
