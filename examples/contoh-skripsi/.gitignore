@@ -1,0 +1,11 @@
+build/
+.tabulatex-build/
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.synctex.gz

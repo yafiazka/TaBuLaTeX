@@ -1,0 +1,12 @@
+[package]
+name = "tabulatex-bib"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "BibTeX Reference Library parser, minimal-diff writer, and DOI/ISBN lookup"
+
+[dependencies]
+regex.workspace = true
+serde.workspace = true
+thiserror.workspace = true

@@ -1,0 +1,17 @@
+[package]
+name = "tabulatex-compile"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Bundled Tectonic LaTeX compiler and friendly TeX log diagnostics"
+
+[dependencies]
+regex.workspace = true
+serde.workspace = true
+tectonic = "0.17"
+thiserror.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

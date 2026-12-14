@@ -1,0 +1,125 @@
+name: Release
+
+# Push a tag such as v0.1.0 (it must match "version" in app/src-tauri/tauri.conf.json).
+# Installers for macOS (Apple Silicon, Intel) and Windows are attached to a DRAFT release.
+# Review the draft on GitHub, then press "Publish release".
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to build (e.g. v0.1.0); must already exist"
+        required: true
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+  TAG: ${{ github.event.inputs.tag || github.ref_name }}
+
+jobs:
+  draft:
+    name: Create draft release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - name: Check tag matches app version
+        run: |
+          VERSION=$(jq -r .version app/src-tauri/tauri.conf.json)
+          if [ "v$VERSION" != "$TAG" ]; then
+            echo "::error::Tag $TAG does not match tauri.conf.json version $VERSION"; exit 1
+          fi
+      - name: Create draft (if missing)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || \
+            gh release create "$TAG" --draft --title "TaBuLaTeX $TAG" --notes-file .github/release-notes.md --verify-tag
+
+  build:
+    name: Build (${{ matrix.name }})
+    needs: draft
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS Apple Silicon
+            os: macos-15
+            target: aarch64-apple-darwin
+            triplet: arm64-osx-tabulatex
+            bundles: app,dmg
+          - name: macOS Intel
+            os: macos-15-intel
+            target: x86_64-apple-darwin
+            triplet: x64-osx-tabulatex
+            bundles: app,dmg
+          - name: Windows x64
+            os: windows-latest
+            target: x86_64-pc-windows-msvc
+            triplet: x64-windows-static-release
+            bundles: nsis,msi
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: release-${{ matrix.target }}
+
+      - uses: ./.github/actions/native-deps
+        with:
+          triplet: ${{ matrix.triplet }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: app
+        run: npm ci
+
+      - name: Build installers
+        working-directory: app
+        shell: bash
+        run: npx tauri build --target ${{ matrix.target }} --bundles ${{ matrix.bundles }}
+
+      - name: Check the macOS app has no Homebrew/local library links
+        if: runner.os == 'macOS'
+        run: |
+          BIN=$(ls -d target/${{ matrix.target }}/release/bundle/macos/*.app)/Contents/MacOS/tabulatex-app
+          otool -L "$BIN"
+          if otool -L "$BIN" | grep -E '/opt/homebrew|/usr/local|@rpath/lib(icu|freetype|harfbuzz|graphite|png|fontconfig)'; then
+            echo "::error::Binary links to libraries that will not exist on users' Macs"; exit 1
+          fi
+          codesign --verify --verbose "$BIN"
+
+      - name: Upload installers to the draft release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          B=target/${{ matrix.target }}/release/bundle
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            ARCH=$([ "${{ matrix.target }}" = aarch64-apple-darwin ] && echo apple-silicon || echo intel)
+            SRC=$(ls $B/dmg/*.dmg)
+            DEST="TaBuLaTeX_${TAG#v}_macos-$ARCH.dmg"
+            cp "$SRC" "$DEST"
+            gh release upload "$TAG" "$DEST" --clobber
+          else
+            cp $B/nsis/*.exe "TaBuLaTeX_${TAG#v}_windows-x64-setup.exe"
+            cp $B/msi/*.msi "TaBuLaTeX_${TAG#v}_windows-x64.msi"
+            gh release upload "$TAG" "TaBuLaTeX_${TAG#v}_windows-x64-setup.exe" "TaBuLaTeX_${TAG#v}_windows-x64.msi" --clobber
+          fi

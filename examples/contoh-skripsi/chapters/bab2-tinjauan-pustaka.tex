@@ -1,0 +1,28 @@
+\chapter{Tinjauan Pustaka}
+\label{chap:bab2}
+
+\section{Penelitian Terdahulu}
+\label{sec:bab2-penelitian-terdahulu}
+
+Tabel~\ref{tab:bab2-penelitian-terdahulu} merangkum landasan teknologi penataan huruf dan kompilasi dokumen yang menjadi acuan dalam perancangan \texttt{tabulatex}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Ringkasan penelitian terdahulu}
+  \label{tab:bab2-penelitian-terdahulu}
+  \begin{singlespace}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \textbf{Rujukan} & \textbf{Fokus Utama} & \textbf{Kontribusi} \\
+    \midrule
+    Knuth \cite{knuth1984} & Mesin \TeX{} & Algoritme pemenggalan baris dan tipografi matematika \\
+    Lamport \cite{lamport1994} & Sistem \LaTeX{} & Pemisahan struktur dokumen dan gaya penataan huruf \\
+    Williams \cite{williams2018tectonic} & Mesin Tectonic & Kompilasi mandiri dengan unduhan paket otomatis \\
+    \bottomrule
+  \end{tabular}
+  \end{singlespace}
+\end{table}
+
+\section{Landasan Teori}
+
+Pendekatan \emph{span-preserving parser} memastikan setiap simpul visual menyimpan posisi byte aslinya pada berkas \texttt{.tex}. Ketika penulis hanya memperbaiki satu paragraf, bagian lain seperti komentar atau makro khusus tetap utuh tanpa perubahan.

@@ -1,0 +1,45 @@
+name: Native dependencies for Tectonic
+description: Builds ICU, FreeType, HarfBuzz, Graphite2 and Fontconfig as static libraries with vcpkg and exports the variables the tectonic crate needs.
+inputs:
+  triplet:
+    description: vcpkg triplet from ci/vcpkg-triplets
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Build tools (macOS)
+      if: runner.os == 'macOS'
+      shell: bash
+      run: brew install autoconf autoconf-archive automake libtool pkg-config
+
+    - name: Restore vcpkg binary cache
+      uses: actions/cache@v4
+      with:
+        path: ${{ runner.temp }}/vcpkg-cache
+        key: vcpkg-${{ inputs.triplet }}-${{ hashFiles('ci/vcpkg.env', format('ci/vcpkg-triplets/{0}.cmake', inputs.triplet)) }}
+
+    - name: Install vcpkg packages
+      shell: bash
+      env:
+        VCPKG_DEFAULT_BINARY_CACHE: ${{ runner.temp }}/vcpkg-cache
+      run: |
+        source ci/vcpkg.env
+        mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE"
+        VCPKG_DIR="${RUNNER_TEMP}/vcpkg"
+        git clone --quiet https://github.com/microsoft/vcpkg "$VCPKG_DIR"
+        git -C "$VCPKG_DIR" checkout --quiet "$VCPKG_COMMIT"
+        if [ "$RUNNER_OS" = "Windows" ]; then "$VCPKG_DIR/bootstrap-vcpkg.bat" -disableMetrics; else "$VCPKG_DIR/bootstrap-vcpkg.sh" -disableMetrics; fi
+        "$VCPKG_DIR/vcpkg" install $VCPKG_PACKAGES \
+          --triplet "${{ inputs.triplet }}" \
+          --host-triplet "${{ inputs.triplet }}" \
+          --overlay-triplets "$GITHUB_WORKSPACE/ci/vcpkg-triplets"
+        {
+          echo "VCPKG_ROOT=$VCPKG_DIR"
+          echo "VCPKGRS_TRIPLET=${{ inputs.triplet }}"
+          echo "TECTONIC_DEP_BACKEND=vcpkg"
+        } >> "$GITHUB_ENV"
+        if [ "$RUNNER_OS" = "Windows" ]; then
+          echo "RUSTFLAGS=-Ctarget-feature=+crt-static" >> "$GITHUB_ENV"
+        else
+          echo "MACOSX_DEPLOYMENT_TARGET=11.0" >> "$GITHUB_ENV"
+        fi

@@ -1,0 +1,12 @@
+[package]
+name = "tabulatex-tex"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Span-preserving LaTeX parser and minimal-diff writer for tabulatex"
+
+[dependencies]
+regex.workspace = true
+serde.workspace = true
+thiserror.workspace = true

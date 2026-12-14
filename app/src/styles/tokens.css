@@ -1,0 +1,77 @@
+/* TaBuLaTeX design tokens — derived from DESIGN.md (Notebook Tabs, light theme only) */
+:root {
+  /* Palette (no pure black #000000) */
+  --color-outer: #2d2d2d;
+  --color-outer-elevated: #363636;
+  --color-outer-border: #444444;
+  --color-page: #f8f6f1;
+  --color-page-subtle: #f1ede4;
+  --color-text: #1a1a1a;
+  --color-text-muted: #5c574f;
+  --color-text-on-dark: #f2efe8;
+  --color-text-on-dark-muted: #bdb7ad;
+  --color-border: #ddd8cc;
+
+  /* Tab palette */
+  --color-tab-mint: #98d4bb;
+  --color-tab-lavender: #c7b8ea;
+  --color-tab-pink: #f4b8c5;
+  --color-tab-sky: #a8d8ea;
+  --color-tab-cream: #ffe6a7;
+
+  /* Semantic accents (capped saturation) */
+  --color-error: #b63d3d;
+  --color-error-bg: #f8e6e6;
+  --color-warning: #8f6214;
+  --color-warning-bg: #faf1dc;
+  --color-success: #2c7857;
+  --color-success-bg: #e3f2eb;
+
+  /* Typography (locally bundled via @fontsource) */
+  --font-display: 'Bodoni Moda', Georgia, serif;
+  --font-accent: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Bodoni Moda', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Type scale */
+  --text-hero: clamp(2.5rem, 5vw, 4rem);
+  --text-h1: 2.25rem;
+  --text-h2: 1.5rem;
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+  --line-height-body: 1.6;
+  --measure: 72ch;
+
+  /* Spacing rhythm (base 0.5rem = 8px) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  /* Radii */
+  --radius-sharp: 0px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  /* Elevation */
+  --shadow-paper: 0 8px 28px rgba(26, 26, 26, 0.28), 0 2px 8px rgba(26, 26, 26, 0.16);
+  --shadow-card: 0 2px 12px rgba(26, 26, 26, 0.06);
+  --shadow-tab: 2px 2px 6px rgba(26, 26, 26, 0.18);
+
+  /* Motion (only transform and opacity animated) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-hover: 200ms;
+  --duration-turn: 300ms;
+  --duration-entry: 420ms;
+
+  /* Z-index contract from DESIGN.md */
+  --z-base: 0;
+  --z-sticky: 100;
+  --z-overlay: 200;
+  --z-modal: 300;
+  --z-toast: 500;
+}

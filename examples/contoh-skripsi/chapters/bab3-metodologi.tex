@@ -1,0 +1,32 @@
+\chapter{Metodologi Penelitian}
+\label{chap:bab3}
+
+\section{Tahapan Penelitian}
+\label{sec:bab3-tahapan}
+
+Tahapan perancangan dan pengujian \texttt{tabulatex} diringkas pada Gambar~\ref{fig:bab3-alur-penelitian}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.82\textwidth]{figures/bab3/alur-penelitian.png}
+  \caption{Alur penelitian dan arsitektur tiga lapis tabulatex}
+  \label{fig:bab3-alur-penelitian}
+\end{figure}
+
+\section{Model Evaluasi}
+\label{sec:bab3-model}
+
+Waktu kompilasi rata-rata $\bar{T}$ diukur dari $N$ siklus kompilasi sebagaimana dirumuskan pada Persamaan~\eqref{eq:bab3-waktu}:
+
+\begin{equation}
+  \label{eq:bab3-waktu}
+  \bar{T} = \frac{1}{N} \sum_{i=1}^{N} \left( t_{\text{selesai},i} - t_{\text{mulai},i} \right)
+\end{equation}
+
+Sementara itu, kestabilan penulisan ulang minimal (\emph{minimal-diff}) dinyatakan pada Persamaan~\eqref{eq:bab3-diff}:
+
+\begin{align}
+  \label{eq:bab3-diff}
+  \Delta_{\text{byte}} &= \frac{B_{\text{ubah}}}{B_{\text{total}}} \\
+  0 \le \Delta_{\text{byte}} &\ll 1 \quad \text{untuk suntingan lokal.}
+\end{align}

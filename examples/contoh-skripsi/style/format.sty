@@ -1,0 +1,103 @@
+% ==============================================================================
+% tabulatex Format Profile (style/format.sty)
+% Indonesian thesis defaults: A4, 4-4-3-3 cm margins, 12pt serif, 1.5 spacing.
+% ==============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{style/format}[2026/01/01 tabulatex Format Profile]
+
+\newcommand{\tabulatexPaper}{a4paper}
+\newcommand{\tabulatexMarginTop}{4cm}
+\newcommand{\tabulatexMarginLeft}{4cm}
+\newcommand{\tabulatexMarginBottom}{3cm}
+\newcommand{\tabulatexMarginRight}{3cm}
+\newcommand{\tabulatexFontFamily}{TeX Gyre Termes}
+\newcommand{\tabulatexFontSize}{12}
+\newcommand{\tabulatexLineSpacing}{1.5}
+\newcommand{\tabulatexParagraphIndent}{1cm}
+\newcommand{\tabulatexBibStyle}{apa}
+
+\RequirePackage[a4paper,top=4cm,left=4cm,bottom=3cm,right=3cm]{geometry}
+\RequirePackage[indonesian]{babel}
+\RequirePackage{fontspec}
+\IfFontExistsTF{Times New Roman}{%
+  \setmainfont{Times New Roman}%
+}{%
+  \setmainfont{TeX Gyre Termes}%
+}
+
+\RequirePackage{setspace}
+\setstretch{1.5}
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{0pt}
+
+\widowpenalty=10000
+\clubpenalty=10000
+
+\RequirePackage{titlesec}
+\renewcommand{\thechapter}{\Roman{chapter}}
+\renewcommand{\thesection}{\arabic{chapter}.\arabic{section}}
+\renewcommand{\thesubsection}{\arabic{chapter}.\arabic{section}.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\alph{subsubsection}.}
+\setcounter{secnumdepth}{3}
+
+\titleformat{\chapter}[display]
+  {\normalfont\fontsize{14}{17}\selectfont\bfseries\centering}
+  {BAB \thechapter}
+  {0pt}
+  {\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{28pt}
+
+\titleformat{\section}
+  {\normalfont\normalsize\bfseries}{\thesection}{0.75em}{}
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries}{\thesubsection}{0.75em}{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\itshape}{\thesubsubsection}{0.75em}{}
+
+\RequirePackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+\RequirePackage{graphicx}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{booktabs}
+\RequirePackage{enumitem}
+\RequirePackage[labelfont=bf,labelsep=space,justification=centering,singlelinecheck=false]{caption}
+\captionsetup[table]{position=top}
+\captionsetup[figure]{position=bottom}
+\numberwithin{figure}{chapter}
+\numberwithin{table}{chapter}
+\numberwithin{equation}{chapter}
+\renewcommand{\thefigure}{\arabic{chapter}.\arabic{figure}}
+\renewcommand{\thetable}{\arabic{chapter}.\arabic{table}}
+\renewcommand{\theequation}{\arabic{chapter}.\arabic{equation}}
+
+\addto\captionsindonesian{%
+  \renewcommand{\chaptername}{BAB}%
+  \renewcommand{\contentsname}{DAFTAR ISI}%
+  \renewcommand{\listfigurename}{DAFTAR GAMBAR}%
+  \renewcommand{\listtablename}{DAFTAR TABEL}%
+  \renewcommand{\bibname}{DAFTAR PUSTAKA}%
+}
+
+\RequirePackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=blue
+}
+
+\newcommand{\tabulatexPrintBibliography}{%
+  \begin{singlespace}
+  \bibliographystyle{apalike}
+  \bibliography{references}
+  \end{singlespace}
+}
