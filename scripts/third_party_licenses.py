@@ -45,7 +45,7 @@ def rust_packages(target: str | None) -> list[dict]:
     cmd = ["cargo", "metadata", "--format-version", "1", "--locked"]
     if target:
         cmd += ["--filter-platform", target]
-    meta = json.loads(subprocess.check_output(cmd, cwd=ROOT, text=True))
+    meta = json.loads(subprocess.check_output(cmd, cwd=ROOT, text=True, encoding="utf-8"))
     packages = {p["id"]: p for p in meta["packages"]}
     workspace = set(meta["workspace_members"])
     nodes = {n["id"]: n for n in meta["resolve"]["nodes"]}
@@ -89,7 +89,7 @@ def npm_packages() -> list[dict]:
     app = ROOT / "app"
     out = subprocess.run(
         ["npm", "ls", "--omit=dev", "--all", "--json", "--long"],
-        cwd=app, text=True, capture_output=True, shell=(os.name == "nt"),
+        cwd=app, text=True, encoding="utf-8", capture_output=True, shell=(os.name == "nt"),
     ).stdout
     tree = json.loads(out)
 
