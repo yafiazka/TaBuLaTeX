@@ -1,5 +1,6 @@
-import * as pdfjsLib from 'pdfjs-dist';
-import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+// Legacy build: the system WebKit on macOS is older than the evergreen browsers pdf.js's modern build targets.
+import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf.mjs';
+import pdfWorkerUrl from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import type { FormatProfile, PdfLayoutMode, ViewGuides } from './types';
 
@@ -39,7 +40,7 @@ export async function renderPdfIntoContainer(
   const doc: PDFDocumentProxy = await loadingTask.promise;
 
   if (isCancelled()) {
-    await doc.destroy();
+    await loadingTask.destroy();
     return null;
   }
 
@@ -53,7 +54,7 @@ export async function renderPdfIntoContainer(
   for (let pageNum = 1; pageNum <= doc.numPages; pageNum++) {
     const page = pageNum === 1 ? firstPage : await doc.getPage(pageNum);
     if (isCancelled()) {
-      await doc.destroy();
+      await loadingTask.destroy();
       return null;
     }
 
@@ -76,11 +77,11 @@ export async function renderPdfIntoContainer(
     canvas.style.width = `${viewport.width}px`;
     canvas.style.height = `${viewport.height}px`;
 
-    const ctx = canvas.getContext('2d');
-    if (ctx) {
-      ctx.scale(dpr, dpr);
-      await page.render({ canvasContext: ctx, viewport }).promise;
-    }
+    await page.render({
+      canvas,
+      viewport,
+      transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : undefined,
+    }).promise;
     wrapper.appendChild(canvas);
 
     // 1 cm Grid overlay
@@ -147,7 +148,7 @@ export async function renderPdfIntoContainer(
   }
 
   if (isCancelled()) {
-    await doc.destroy();
+    await loadingTask.destroy();
     return null;
   }
 
@@ -157,6 +158,6 @@ export async function renderPdfIntoContainer(
     numPages: doc.numPages,
     basePageWidth: baseViewport.width,
     basePageHeight: baseViewport.height,
-    destroy: () => doc.destroy(),
+    destroy: () => loadingTask.destroy(),
   };
 }

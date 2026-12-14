@@ -7,7 +7,7 @@
 | Windows 10/11 (recommended) | `TaBuLaTeX_<version>_windows-x64-setup.exe` |
 | Windows 10/11 (for IT / labs) | `TaBuLaTeX_<version>_windows-x64.msi` |
 
-Requires macOS 11 or later, or Windows 10/11. No TeX installation is needed. The first Compile downloads the LaTeX packages it uses, so it needs an internet connection.
+Requires macOS 13 (Ventura) or later, or Windows 10/11. No TeX installation is needed. The first Compile downloads the LaTeX packages it uses, so it needs an internet connection.
 
 ## First launch (the app is not code-signed yet)
 

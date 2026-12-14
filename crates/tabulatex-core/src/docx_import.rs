@@ -56,7 +56,9 @@ pub fn import_word_docx(
         let Ok(mut entry) = archive.by_index(i) else {
             continue;
         };
-        let name = entry.name().to_string();
+        let Ok(name) = entry.name().map(|n| n.to_string()) else {
+            continue;
+        };
         if let Some(img_name) = name.strip_prefix("word/media/") {
             if !img_name.is_empty() {
                 let mut buf = Vec::new();

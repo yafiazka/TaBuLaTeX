@@ -13,7 +13,7 @@ runs:
       run: brew install autoconf autoconf-archive automake libtool pkg-config
 
     - name: Restore vcpkg binary cache
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: ${{ runner.temp }}/vcpkg-cache
         key: vcpkg-${{ inputs.triplet }}-${{ hashFiles('ci/vcpkg.env', format('ci/vcpkg-triplets/{0}.cmake', inputs.triplet)) }}
@@ -41,5 +41,5 @@ runs:
         if [ "$RUNNER_OS" = "Windows" ]; then
           echo "RUSTFLAGS=-Ctarget-feature=+crt-static" >> "$GITHUB_ENV"
         else
-          echo "MACOSX_DEPLOYMENT_TARGET=11.0" >> "$GITHUB_ENV"
+          echo "MACOSX_DEPLOYMENT_TARGET=13.0" >> "$GITHUB_ENV"
         fi
