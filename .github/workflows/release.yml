@@ -45,6 +45,11 @@ jobs:
     name: Build (${{ matrix.name }})
     needs: draft
     runs-on: ${{ matrix.os }}
+    env:
+      # Windows signing turns on once SignPath Foundation has approved the project
+      # and these are set in the repo (Settings > Secrets and variables > Actions).
+      SIGNPATH_API_TOKEN: ${{ secrets.SIGNPATH_API_TOKEN }}
+      SIGNPATH_ORGANIZATION_ID: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
     strategy:
       fail-fast: false
       matrix:
@@ -136,7 +141,44 @@ jobs:
             cp "$SRC" "$DEST"
             gh release upload "$TAG" "$DEST" --clobber
           else
-            cp $B/nsis/*.exe "TaBuLaTeX_${TAG#v}_windows-x64-setup.exe"
-            cp $B/msi/*.msi "TaBuLaTeX_${TAG#v}_windows-x64.msi"
-            gh release upload "$TAG" "TaBuLaTeX_${TAG#v}_windows-x64-setup.exe" "TaBuLaTeX_${TAG#v}_windows-x64.msi" --clobber
+            mkdir -p windows-installers
+            cp $B/nsis/*.exe "windows-installers/TaBuLaTeX_${TAG#v}_windows-x64-setup.exe"
+            cp $B/msi/*.msi "windows-installers/TaBuLaTeX_${TAG#v}_windows-x64.msi"
+            if [ -z "$SIGNPATH_API_TOKEN" ]; then
+              gh release upload "$TAG" windows-installers/* --clobber
+            else
+              echo "Windows installers will be uploaded after SignPath signing."
+            fi
           fi
+
+      # ---- Windows code signing (SignPath Foundation), only when configured ----
+      - name: Upload unsigned Windows installers for signing
+        id: upload-unsigned
+        if: runner.os == 'Windows' && env.SIGNPATH_API_TOKEN != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: windows-installers-unsigned
+          path: windows-installers/*
+          if-no-files-found: error
+
+      - name: Sign Windows installers with SignPath
+        if: runner.os == 'Windows' && env.SIGNPATH_API_TOKEN != ''
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: TaBuLaTeX
+          signing-policy-slug: release-signing
+          artifact-configuration-slug: installers
+          github-artifact-id: ${{ steps.upload-unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          # Each release must be approved by hand in SignPath; allow time for that.
+          wait-for-completion-timeout-in-seconds: 7200
+          output-artifact-directory: windows-installers-signed
+
+      - name: Upload signed Windows installers to the draft release
+        if: runner.os == 'Windows' && env.SIGNPATH_API_TOKEN != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" windows-installers-signed/* --clobber

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SignPath artifact configuration for TaBuLaTeX Windows installers.
+     Paste into SignPath: Project "TaBuLaTeX" > Artifact configurations > "installers".
+     The GitHub artifact is a ZIP holding the NSIS setup .exe and the .msi. -->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <zip-file>
+    <pe-file path="TaBuLaTeX_*_windows-x64-setup.exe">
+      <authenticode-sign/>
+    </pe-file>
+    <msi-file path="TaBuLaTeX_*_windows-x64.msi">
+      <authenticode-sign/>
+    </msi-file>
+  </zip-file>
+</artifact-configuration>

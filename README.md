@@ -114,6 +114,25 @@ make check
 
 Contributions of every size are welcome: code, templates for your university, translations, design and bug reports. Start with [CONTRIBUTING.md](CONTRIBUTING.md) and look for issues labelled [`good first issue`](../../labels/good%20first%20issue).
 
+## Code signing policy
+
+Windows releases are signed through SignPath Foundation, once the project's application is approved. Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
+Every signed file is built automatically by [GitHub Actions](.github/workflows/release.yml) from the source in this repository. Each release is approved by hand before it is signed.
+
+| Role | Members |
+|---|---|
+| Committers and reviewers | [yafiazka](https://github.com/yafiazka) |
+| Approvers | [yafiazka](https://github.com/yafiazka) |
+
+Contributions from people outside this list are reviewed by a committer before they are merged.
+
+macOS builds are not yet signed by Apple. See the release notes for how to open them.
+
+### Privacy
+
+TaBuLaTeX has no accounts, telemetry or analytics. It connects to the network only when you Compile, to download the TeX/LaTeX packages and fonts your document needs from the Tectonic package bundle. No document content or personal information is sent. It will not transfer any other information to networked systems unless you specifically ask it to.
+
 ## License
 
 - **Code**: [GNU General Public License v3.0 or later](LICENSE) (GPL-3.0-or-later). You may use, study, change and share TaBuLaTeX, including commercially, but any distributed version that uses its code must also be released as source code under the GPL.
