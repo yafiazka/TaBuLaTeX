@@ -25,7 +25,7 @@ jobs:
     name: Create draft release
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ env.TAG }}
       - name: Check tag matches app version
@@ -65,7 +65,7 @@ jobs:
             triplet: x64-windows-static-release
             bundles: nsis,msi
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ env.TAG }}
 
@@ -81,7 +81,7 @@ jobs:
         with:
           triplet: ${{ matrix.triplet }}
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -91,10 +91,20 @@ jobs:
         working-directory: app
         run: npm ci
 
+      - name: Collect third-party licenses
+        shell: bash
+        run: |
+          PY=$(command -v python3 || command -v python)
+          "$PY" scripts/third_party_licenses.py --target ${{ matrix.target }} \
+            --vcpkg-installed "$VCPKG_ROOT/installed/${{ matrix.triplet }}"
+
       - name: Build installers
         working-directory: app
         shell: bash
-        run: npx tauri build --target ${{ matrix.target }} --bundles ${{ matrix.bundles }}
+        run: |
+          # Ship LICENSE, notices and full third-party license texts inside the app
+          npx tauri build --target ${{ matrix.target }} --bundles ${{ matrix.bundles }} \
+            --config '{"bundle":{"resources":{"../../LICENSE":"licenses/LICENSE","../../NOTICE":"licenses/NOTICE","../../THIRD_PARTY_NOTICES.md":"licenses/THIRD_PARTY_NOTICES.md","../../THIRD_PARTY_LICENSES.md":"licenses/THIRD_PARTY_LICENSES.md"}}}'
 
       - name: Check the macOS app has no Homebrew/local library links
         if: runner.os == 'macOS'
@@ -112,8 +122,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           B=target/${{ matrix.target }}/release/bundle
+          case "${{ matrix.target }}" in
+            aarch64-apple-darwin) PLATFORM=macos-apple-silicon ;;
+            x86_64-apple-darwin) PLATFORM=macos-intel ;;
+            *) PLATFORM=windows-x64 ;;
+          esac
+          cp THIRD_PARTY_LICENSES.md "THIRD_PARTY_LICENSES_${PLATFORM}.md"
+          gh release upload "$TAG" "THIRD_PARTY_LICENSES_${PLATFORM}.md" --clobber
           if [ "$RUNNER_OS" = "macOS" ]; then
-            ARCH=$([ "${{ matrix.target }}" = aarch64-apple-darwin ] && echo apple-silicon || echo intel)
+            ARCH=${PLATFORM#macos-}
             SRC=$(ls $B/dmg/*.dmg)
             DEST="TaBuLaTeX_${TAG#v}_macos-$ARCH.dmg"
             cp "$SRC" "$DEST"

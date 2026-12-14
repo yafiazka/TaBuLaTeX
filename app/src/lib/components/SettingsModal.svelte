@@ -88,9 +88,11 @@
             <li><strong>TaBuLaTeX</strong> — GPL-3.0-or-later</li>
             <li><strong>Notebook Tabs (DESIGN.md)</strong> — CC BY 4.0</li>
             <li><strong>Bodoni Moda, DM Sans, JetBrains Mono</strong> — SIL OFL 1.1</li>
-            <li><strong>Tectonic, Svelte 5, KaTeX</strong> — MIT</li>
+            <li><strong>TeX</strong> (Donald E. Knuth) · <strong>LaTeX</strong> (LaTeX Project) — LPPL 1.3c · <strong>XeTeX</strong> — MIT</li>
+            <li><strong>Tectonic, Svelte 5, KaTeX, Tiptap, CodeMirror</strong> — MIT</li>
             <li><strong>Tauri 2</strong> — Apache-2.0 OR MIT · <strong>pdf.js</strong> — Apache-2.0 · <strong>Lucide</strong> — ISC</li>
           </ul>
+          <p class="licenses-note">{t('settings.licensesNote')}</p>
         </div>
       </div>
     </div>
@@ -186,6 +188,11 @@
     color: var(--color-text-muted);
   }
 
+  .licenses-note {
+    margin: 0.5rem 0 0;
+    font-size: 0.8rem;
+    opacity: 0.8;
+  }
   .licenses-box ul {
     margin: 0;
     padding-left: 1.1rem;

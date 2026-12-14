@@ -119,6 +119,6 @@ Contributions of every size are welcome: code, templates for your university, tr
 - **Code**: [GNU General Public License v3.0 or later](LICENSE) (GPL-3.0-or-later). You may use, study, change and share TaBuLaTeX, including commercially, but any distributed version that uses its code must also be released as source code under the GPL.
 - **Templates and example Projects** (`templates/`, `examples/`): [MIT No Attribution (MIT-0)](LICENSE-MIT-0). Your thesis is your own work: you do not have to credit TaBuLaTeX or keep any license text in a document made from a Template.
 - **[DESIGN.md](DESIGN.md)**: adapted from ["Notebook Tabs"](https://designmd.app/library/notebook-tabs) by [designmd.app](https://designmd.app), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-- Bundled fonts and third-party components keep their own licenses. See [NOTICE](NOTICE).
+- TaBuLaTeX builds on TeX, LaTeX, XeTeX and [Tectonic](https://tectonic-typesetting.github.io/), plus many open-source libraries and fonts. They keep their own licenses. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for credits. Full license texts ship with every installer and release. TeX is a trademark of the American Mathematical Society.
 
 By contributing, you agree that your contribution is licensed under GPL-3.0-or-later (MIT-0 for Templates and examples).

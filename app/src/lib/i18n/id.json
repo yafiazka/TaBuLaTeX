@@ -155,6 +155,7 @@
   "settings.languageId": "Bahasa Indonesia",
   "settings.autoCompile": "Compile otomatis setelah berhenti mengetik (1,5 dtk)",
   "settings.licenses": "Lisensi & Pemberitahuan Pihak Ketiga",
+  "settings.licensesNote": "Paket TeX Live/CTAN diunduh saat Compile dan tetap memakai lisensinya masing-masing. TeX adalah merek dagang American Mathematical Society. Kredit dan teks lisensi lengkap: THIRD_PARTY_NOTICES.md dan THIRD_PARTY_LICENSES.md di folder licenses aplikasi dan di GitHub.",
   "settings.close": "Tutup",
   "hud.toggleMode": "Visual / Source",
   "hud.saveCompile": "Simpan & Compile",

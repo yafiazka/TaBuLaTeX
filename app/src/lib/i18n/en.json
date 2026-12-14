@@ -155,6 +155,7 @@
   "settings.languageId": "Bahasa Indonesia",
   "settings.autoCompile": "Auto-compile after typing stops (1.5s)",
   "settings.licenses": "Third-party Licenses & Notices",
+  "settings.licensesNote": "TeX Live/CTAN packages are downloaded at Compile time and keep their own licenses. TeX is a trademark of the American Mathematical Society. Full credits and license texts: THIRD_PARTY_NOTICES.md and THIRD_PARTY_LICENSES.md in the app's licenses folder and on GitHub.",
   "settings.close": "Close",
   "hud.toggleMode": "Visual / Source",
   "hud.saveCompile": "Save & Compile",

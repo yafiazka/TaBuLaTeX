@@ -71,3 +71,6 @@ CLAUDE.local.md
 *.exe
 *.app/
 coverage/
+
+# Generated per platform by scripts/third_party_licenses.py during release builds
+/THIRD_PARTY_LICENSES.md

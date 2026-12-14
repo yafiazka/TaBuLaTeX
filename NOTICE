@@ -4,6 +4,13 @@ Copyright (c) 2026 TaBuLaTeX contributors
 Code: GNU General Public License v3.0 or later (LICENSE).
 Templates and example Projects (templates/, examples/): MIT No Attribution (LICENSE-MIT-0).
 
+Credits for TeX, LaTeX, Tectonic and every other third-party component are in
+THIRD_PARTY_NOTICES.md. Full license texts are in THIRD_PARTY_LICENSES.md, which
+ships inside every installer and is attached to every GitHub Release.
+
+TeX is a trademark of the American Mathematical Society. TaBuLaTeX is not
+affiliated with the AMS, the LaTeX Project or the TeX Users Group.
+
 --------------------------------------------------------------------------------
 THIRD-PARTY NOTICES AND ATTRIBUTIONS
 --------------------------------------------------------------------------------
