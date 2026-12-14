@@ -116,9 +116,9 @@ Contributions of every size are welcome: code, templates for your university, tr
 
 ## License
 
-- **Code**: licensed under either of [Apache License 2.0](LICENSE-APACHE) or [MIT license](LICENSE-MIT), at your option.
+- **Code**: [GNU General Public License v3.0 or later](LICENSE) (GPL-3.0-or-later). You may use, study, change and share TaBuLaTeX, including commercially, but any distributed version that uses its code must also be released as source code under the GPL.
 - **Templates and example Projects** (`templates/`, `examples/`): [MIT No Attribution (MIT-0)](LICENSE-MIT-0). Your thesis is your own work: you do not have to credit TaBuLaTeX or keep any license text in a document made from a Template.
 - **[DESIGN.md](DESIGN.md)**: adapted from ["Notebook Tabs"](https://designmd.app/library/notebook-tabs) by [designmd.app](https://designmd.app), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Bundled fonts and third-party components keep their own licenses. See [NOTICE](NOTICE).
 
-Unless you state otherwise, any contribution you submit for inclusion is dual-licensed as above (MIT-0 for Templates and examples), with no additional terms or conditions.
+By contributing, you agree that your contribution is licensed under GPL-3.0-or-later (MIT-0 for Templates and examples).

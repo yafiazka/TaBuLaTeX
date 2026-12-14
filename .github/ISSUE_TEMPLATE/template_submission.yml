@@ -32,5 +32,5 @@ body:
     attributes:
       label: License
       options:
-        - label: These files may be redistributed under MIT or Apache-2.0, or I have stated their license above.
+        - label: These files may be redistributed under MIT-0 (or a compatible permissive license), or I have stated their license above.
           required: true
