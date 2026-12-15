@@ -4,7 +4,20 @@
 
 TaBuLaTeX is built for students writing a thesis proposal or thesis (*proposal* / *skripsi*) in LaTeX. You type into a paper-like page and drop into the code only when you need to. Your work is always kept as plain `.tex` files that also open in Overleaf or any other editor.
 
-> **Status: pre-alpha, planning stage.** There is no usable build yet. See the [roadmap](#roadmap) and the [open issues](../../issues) to help shape it.
+> **Status: early preview.** Expect rough edges. Please report problems in [Issues](../../issues).
+
+## Download
+
+Get the installer for your computer from the [latest release](../../releases/latest). No TeX installation and no developer tools are needed.
+
+| System | File |
+|---|---|
+| macOS 13 or later, Apple Silicon (M1 and later) | `TaBuLaTeX_<version>_macos-apple-silicon.dmg` |
+| macOS 13 or later, Intel | `TaBuLaTeX_<version>_macos-intel.dmg` |
+| Windows 10/11 (recommended) | `TaBuLaTeX_<version>_windows-x64-setup.exe` |
+| Windows 10/11 (for IT / labs) | `TaBuLaTeX_<version>_windows-x64.msi` |
+
+The installers are not code-signed yet, so the first launch needs one extra click. The release notes explain how.
 
 ## Planned features
 
